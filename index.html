@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>沈鑫｜个人简介</title>
+  <meta name="description" content="沈鑫的个人简介网站，展示教育背景、技能、经历与联系方式。" />
+
+  <style>
+    :root {
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-light: #eff6ff;
+      --blue-soft: #dbeafe;
+      --sky: #60a5fa;
+      --text-main: #111827;
+      --text-second: #4b5563;
+      --text-light: #6b7280;
+      --border: #e5e7eb;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --shadow: 0 24px 70px rgba(15, 23, 42, 0.09);
+      --radius-lg: 34px;
+      --radius-md: 24px;
+      --max-width: 1080px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.12), transparent 28%),
+        radial-gradient(circle at 85% 18%, rgba(96, 165, 250, 0.16), transparent 30%),
+        radial-gradient(circle at 30% 88%, rgba(219, 234, 254, 0.8), transparent 28%),
+        #f8fafc;
+      color: var(--text-main);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* 像素网格背景 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image:
+        linear-gradient(rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
+      background-size: 34px 34px;
+      pointer-events: none;
+    }
+
+    /* 像素点阵背景 */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        radial-gradient(circle, rgba(37, 99, 235, 0.18) 1.5px, transparent 1.5px);
+      background-size: 90px 90px;
+      opacity: 0.55;
+      pointer-events: none;
+      animation: pixelDrift 18s linear infinite;
+    }
+
+    @keyframes pixelDrift {
+      from {
+        transform: translate(0, 0);
+      }
+      to {
+        transform: translate(90px, 90px);
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .cursor-glow {
+      position: fixed;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.12), transparent 65%);
+      pointer-events: none;
+      z-index: -1;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.2s ease;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--sky));
+      z-index: 999;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 250, 252, 0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.8);
+    }
+
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .logo-pixel {
+      width: 22px;
+      height: 22px;
+      background: var(--blue);
+      box-shadow:
+        8px 0 0 var(--sky),
+        0 8px 0 var(--blue-soft),
+        8px 8px 0 var(--blue-dark);
+      border-radius: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.94rem;
+      color: var(--text-second);
+    }
+
+    .nav-links a {
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--blue);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      position: relative;
+      padding: 112px 0 92px;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(239, 246, 255, 0.9);
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 0.9rem;
+      border: 1px solid var(--blue-soft);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--blue);
+      border-radius: 2px;
+      box-shadow: 12px 0 0 var(--sky);
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      line-height: 1.04;
+      letter-spacing: -3px;
+      margin-bottom: 30px;
+    }
+
+    .highlight {
+      color: var(--blue);
+      position: relative;
+    }
+
+    .hero-description {
+      max-width: 680px;
+      font-size: 1.26rem;
+      color: var(--text-second);
+      margin-bottom: 38px;
+    }
+
+    .typing-text {
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--blue);
+      transform: translateY(3px);
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 45% { opacity: 1; }
+      46%, 100% { opacity: 0; }
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 900;
+      cursor: pointer;
+      border: none;
+      transition: all 0.22s ease;
+    }
+
+    .button-primary {
+      background: var(--blue);
+      color: white;
+      box-shadow: 0 16px 34px rgba(37, 99, 235, 0.24);
+    }
+
+    .button-primary:hover {
+      background: var(--blue-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 22px 44px rgba(37, 99, 235, 0.32);
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .button-secondary:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      transform: translateY(-3px);
+    }
+
+    .profile-panel {
+      position: relative;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(229, 231, 235, 0.9);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .profile-panel::before {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 180px;
+      height: 180px;
+      background:
+        linear-gradient(90deg, var(--blue) 12px, transparent 12px),
+        linear-gradient(var(--blue) 12px, transparent 12px);
+      background-size: 24px 24px;
+      opacity: 0.12;
+      transform: rotate(12deg);
+    }
+
+    .profile-title {
+      font-size: 1rem;
+      color: var(--text-light);
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-name {
+      font-size: 2.5rem;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-school {
+      color: var(--text-second);
+      font-size: 1.05rem;
+      margin-bottom: 34px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-list {
+      display: grid;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-item {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.75);
+      transition: all 0.2s ease;
+    }
+
+    .profile-item:hover {
+      transform: translateX(5px);
+      border-color: var(--blue-soft);
+      background: var(--blue-light);
+    }
+
+    .profile-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .profile-item span {
+      font-size: 1.02rem;
+      color: var(--text-main);
+    }
+
+    section {
+      padding: 86px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 46px;
+    }
+
+    .section-label {
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(2.25rem, 4vw, 3.7rem);
+      line-height: 1.14;
+      letter-spacing: -1.6px;
+      margin-bottom: 18px;
+    }
+
+    .section-desc {
+      max-width: 760px;
+      color: var(--text-second);
+      font-size: 1.12rem;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.84);
+      border-radius: var(--radius-lg);
+      padding: 50px;
+      border: 1px solid rgba(229, 231, 235, 0.85);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .about-box p {
+      max-width: 880px;
+      color: var(--text-second);
+      font-size: 1.15rem;
+      margin-bottom: 18px;
+    }
+
+    .about-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 访问者互动区 */
+    .visitor-box {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visitor-box::after {
+      content: "";
+      position: absolute;
+      right: 30px;
+      bottom: 26px;
+      width: 110px;
+      height: 110px;
+      background:
+        linear-gradient(90deg, rgba(37, 99, 235, 0.18) 10px, transparent 10px),
+        linear-gradient(rgba(37, 99, 235, 0.18) 10px, transparent 10px);
+      background-size: 22px 22px;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .choice-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .choice-btn {
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text-second);
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .choice-btn:hover,
+    .choice-btn.active {
+      background: var(--blue);
+      color: white;
+      border-color: var(--blue);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.2);
+    }
+
+    .choice-result {
+      background: var(--blue-light);
+      border: 1px solid var(--blue-soft);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      min-height: 170px;
+      position: relative;
+      z-index: 1;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .choice-result.fade {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .choice-result h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .choice-result p {
+      color: var(--text-second);
+      font-size: 1.06rem;
+    }
+
+    /* 技能 */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    .skill-card {
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: var(--radius-md);
+      padding: 36px;
+      border: 1px solid rgba(229, 231, 235, 0.9);
+      box-shadow: 0 16px 44px rgba(15, 23, 42, 0.055);
+      cursor: pointer;
+      transition: all 0.24s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(37, 99, 235, 0.06) 8px, transparent 8px),
+        linear-gradient(rgba(37, 99, 235, 0.06) 8px, transparent 8px);
+      background-size: 32px 32px;
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 58px rgba(15, 23, 42, 0.1);
+      border-color: var(--blue-soft);
+    }
+
+    .skill-card:hover::before {
+      opacity: 1;
+    }
+
+    .skill-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .skill-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .plus {
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 1.55rem;
+      transition: transform 0.22s ease;
+    }
+
+    .skill-card h3 {
+      font-size: 1.38rem;
+      margin: 22px 0 12px;
+    }
+
+    .skill-card p {
+      color: var(--text-second);
+      font-size: 1rem;
+    }
+
+    .skill-detail {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+
+    .skill-detail-inner {
+      overflow: hidden;
+    }
+
+    .skill-detail p {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .skill-card.open .skill-detail {
+      grid-template-rows: 1fr;
+    }
+
+    .skill-card.open .plus {
+      transform: rotate(45deg);
+    }
+
+    /* 经历 */
+    .experience-list {
+      display: grid;
+      gap: 28px;
+    }
+
+    .experience-card {
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      border: 1px solid rgba(229, 231, 235, 0.9);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 38px;
+      align-items: start;
+      transition: all 0.24s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .experience-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 8px;
+      height: 100%;
+      background: linear-gradient(var(--blue), var(--sky));
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+
+    .experience-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--blue-soft);
+    }
+
+    .experience-card:hover::before {
+      opacity: 1;
+    }
+
+    .experience-meta {
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .experience-content h3 {
+      font-size: 1.58rem;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .experience-content p {
+      color: var(--text-second);
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-section {
+      padding-bottom: 112px;
+    }
+
+    .contact-card {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border-radius: var(--radius-lg);
+      padding: 60px 40px;
+      text-align: center;
+      border: 1px solid var(--blue-soft);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -30px -60px auto;
+      width: 180px;
+      height: 180px;
+      background:
+        linear-gradient(90deg, rgba(37, 99, 235, 0.13) 12px, transparent 12px),
+        linear-gradient(rgba(37, 99, 235, 0.13) 12px, transparent 12px);
+      background-size: 24px 24px;
+      transform: rotate(18deg);
+    }
+
+    .contact-card h2,
+    .contact-card p,
+    .contact-card a,
+    .contact-card button,
+    .copy-status {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-card h2 {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+    }
+
+    .contact-card p {
+      color: var(--text-second);
+      font-size: 1.1rem;
+      margin-bottom: 28px;
+    }
+
+    .email-link {
+      display: inline-block;
+      color: var(--blue);
+      font-size: 1.18rem;
+      font-weight: 900;
+      word-break: break-all;
+      margin-bottom: 18px;
+    }
+
+    .email-link:hover {
+      text-decoration: underline;
+    }
+
+    .copy-status {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-top: 14px;
+      min-height: 24px;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: var(--blue);
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 16px 34px rgba(37, 99, 235, 0.25);
+      display: none;
+      transition: all 0.2s ease;
+    }
+
+    .back-top:hover {
+      transform: translateY(-4px);
+      background: var(--blue-dark);
+    }
+
+    .back-top.show {
+      display: block;
+    }
+
+    footer {
+      padding: 34px 0;
+      text-align: center;
+      color: var(--text-light);
+      font-size: 0.92rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-layout,
+      .skills-grid,
+      .experience-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 84px 0 64px;
+      }
+
+      .experience-card {
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .nav {
+        height: auto;
+        padding: 16px 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      h1 {
+        letter-spacing: -1.8px;
+      }
+
+      .hero-buttons,
+      .choice-buttons {
+        flex-direction: column;
+      }
+
+      .button,
+      .choice-btn {
+        width: 100%;
+      }
+
+      section {
+        padding: 64px 0;
+      }
+
+      .glass-card,
+      .skill-card,
+      .experience-card,
+      .contact-card,
+      .profile-panel {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <a class="logo" href="#">
+          <span class="logo-pixel"></span>
+          沈鑫
+        </a>
+
+        <div class="nav-links">
+          <a href="#about">关于我</a>
+          <a href="#visitor">互动</a>
+          <a href="#skills">能力</a>
+          <a href="#experience">经历</a>
+          <a href="#contact">联系</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="reveal">
+          <span class="eyebrow">Personal Introduction</span>
+
+          <h1>
+            你好，<br>
+            我是 <span class="highlight">沈鑫</span>。
+          </h1>
+
+          <p class="hero-description">
+            西交利物浦大学数据科学与大数据技术本科大一学生。
+            我正在学习
+            <span class="typing-text" id="typingText"></span><span class="typing-cursor"></span>
+          </p>
+
+          <div class="hero-buttons">
+            <a class="button button-primary" href="#visitor">快速了解我</a>
+            <a class="button button-secondary" href="#contact">联系我</a>
+          </div>
+        </div>
+
+        <aside class="profile-panel reveal">
+          <p class="profile-title">Profile Card</p>
+          <h2 class="profile-name">沈鑫</h2>
+          <p class="profile-school">
+            Xi'an Jiaotong-Liverpool University<br>
+            Data Science and Big Data Technology
+          </p>
+
+          <div class="profile-list">
+            <div class="profile-item">
+              <strong>年级</strong>
+              <span>本科大一</span>
+            </div>
+
+            <div class="profile-item">
+              <strong>方向</strong>
+              <span>数据科学、AI 辅助创作、内容表达</span>
+            </div>
+
+            <div class="profile-item">
+              <strong>邮箱</strong>
+              <span>15533516306@163.com</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-label">About Me</p>
+          <h2 class="section-title">我正在学习如何把技术和表达结合起来。</h2>
+        </div>
+
+        <div class="glass-card about-box reveal">
+          <p>
+            我是沈鑫，目前就读于西交利物浦大学数据科学与大数据技术专业，本科大一。
+            我对数据分析、AI 工具使用、视频表达和内容展示都比较感兴趣。
+          </p>
+
+          <p>
+            我希望自己不只是完成任务，而是能把信息整理清楚、把结果表达明白，
+            并逐步形成自己的项目展示能力。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="visitor">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-label">For Visitors</p>
+          <h2 class="section-title">你想先了解我哪一方面？</h2>
+          <p class="section-desc">
+            点击下面的按钮，页面会根据你的选择展示最相关的信息。
+          </p>
+        </div>
+
+        <div class="glass-card visitor-box reveal">
+          <div class="choice-buttons">
+            <button class="choice-btn active" data-choice="study">学习背景</button>
+            <button class="choice-btn" data-choice="tech">技术能力</button>
+            <button class="choice-btn" data-choice="creative">创意能力</button>
+            <button class="choice-btn" data-choice="project">项目经历</button>
+          </div>
+
+          <div class="choice-result" id="choiceResult">
+            <h3>学习背景</h3>
+            <p>
+              我是西交利物浦大学数据科学与大数据技术本科大一学生，目前正在建立数据分析、
+              编程学习和项目表达方面的基础能力。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-label">Skills</p>
+          <h2 class="section-title">点击卡片，查看更多细节。</h2>
+          <p class="section-desc">
+            这些能力覆盖技术学习、内容制作和创意表达，是我目前正在继续发展的方向。
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-top">
+              <div class="skill-number">01</div>
+              <div class="plus">+</div>
+            </div>
+            <h3>AI 辅助 Python 编辑</h3>
+            <p>能使用 AI 工具辅助理解、修改和优化 Python 代码。</p>
+            <div class="skill-detail">
+              <div class="skill-detail-inner">
+                <p>
+                  具体包括：检查代码错误、理解基础语法、辅助改写代码结构、提高编程练习效率。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-top">
+              <div class="skill-number">02</div>
+              <div class="plus">+</div>
+            </div>
+            <h3>视频剪辑</h3>
+            <p>参与 LIF 与 CCT 视频作业剪辑。</p>
+            <div class="skill-detail">
+              <div class="skill-detail-inner">
+                <p>
+                  具体包括：素材整理、片段衔接、节奏调整、字幕辅助和最终成片输出。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-top">
+              <div class="skill-number">03</div>
+              <div class="plus">+</div>
+            </div>
+            <h3>PPT 制作</h3>
+            <p>能使用 AI 辅助进行内容梳理和页面结构安排。</p>
+            <div class="skill-detail">
+              <div class="skill-detail-inner">
+                <p>
+                  具体包括：提炼内容重点、设计页面层级、优化展示逻辑，让信息更容易被理解。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-top">
+              <div class="skill-number">04</div>
+              <div class="plus">+</div>
+            </div>
+            <h3>气球编小狗</h3>
+            <p>一个有个人特色的创意技能。</p>
+            <div class="skill-detail">
+              <div class="skill-detail-inner">
+                <p>
+                  这个技能体现了我的动手能力和趣味表达，也让个人简介不只是严肃的能力列表。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-label">Experience</p>
+          <h2 class="section-title">我的项目与实践经历。</h2>
+        </div>
+
+        <div class="experience-list">
+          <div class="experience-card reveal">
+            <div class="experience-meta">
+              Competition Experience
+            </div>
+
+            <div class="experience-content">
+              <h3>全球大学生未来行业预见大赛</h3>
+              <p>
+                曾参与全球大学生未来行业预见大赛，并进入复赛。
+              </p>
+              <p>
+                在初赛阶段，我主要负责问卷调研的数据收集与分析，
+                支持团队完成前期研究和信息整理。
+              </p>
+            </div>
+          </div>
+
+          <div class="experience-card reveal">
+            <div class="experience-meta">
+              Course Projects
+            </div>
+
+            <div class="experience-content">
+              <h3>LIF 与 CCT 视频作业</h3>
+              <p>
+                在 LIF 与 CCT 视频作业中，我主要负责剪辑部分。
+              </p>
+              <p>
+                工作包括素材整理、片段衔接、节奏调整和最终视频输出。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-card reveal">
+          <h2>联系我</h2>
+          <p>
+            如果想交流学习、项目或合作，可以通过邮箱联系我。
+          </p>
+
+          <a class="email-link" href="mailto:15533516306@163.com">
+            15533516306@163.com
+          </a>
+
+          <br />
+
+          <button class="button button-primary" id="copyEmailBtn">
+            一键复制邮箱
+          </button>
+
+          <p class="copy-status" id="copyStatus"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="back-top" id="backTop">↑</button>
+
+  <footer>
+    © 2026 沈鑫 · Personal Introduction Website
+  </footer>
+
+  <script>
+    const choiceData = {
+      study: {
+        title: "学习背景",
+        text: "我是西交利物浦大学数据科学与大数据技术本科大一学生，目前正在建立数据分析、编程学习和项目表达方面的基础能力。"
+      },
+      tech: {
+        title: "技术能力",
+        text: "我会使用 AI 辅助进行 Python 编辑，包括理解代码、修改错误、优化结构和提升学习效率。"
+      },
+      creative: {
+        title: "创意能力",
+        text: "我参与过视频剪辑和 PPT 制作，也会用气球编小狗。我希望把技术能力和创意表达结合起来。"
+      },
+      project: {
+        title: "项目经历",
+        text: "我曾参与全球大学生未来行业预见大赛并进入复赛，在初赛部分负责问卷调研数据收集与分析，也在 LIF 和 CCT 视频作业中负责剪辑。"
+      }
+    };
+
+    const choiceButtons = document.querySelectorAll(".choice-btn");
+    const choiceResult = document.getElementById("choiceResult");
+
+    choiceButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        choiceButtons.forEach((btn) => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const choice = button.dataset.choice;
+
+        choiceResult.classList.add("fade");
+
+        setTimeout(() => {
+          choiceResult.innerHTML = `
+            <h3>${choiceData[choice].title}</h3>
+            <p>${choiceData[choice].text}</p>
+          `;
+          choiceResult.classList.remove("fade");
+        }, 180);
+      });
+    });
+
+    const skillCards = document.querySelectorAll(".skill-card");
+
+    skillCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        card.classList.toggle("open");
+      });
+    });
+
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const copyStatus = document.getElementById("copyStatus");
+    const email = "15533516306@163.com";
+
+    copyEmailBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        copyStatus.textContent = "邮箱已复制，可以直接粘贴使用。";
+      } catch (error) {
+        copyStatus.textContent = "复制失败，请手动复制邮箱。";
+      }
+    });
+
+    const backTop = document.getElementById("backTop");
+    const scrollProgress = document.getElementById("scrollProgress");
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+      scrollProgress.style.width = progress + "%";
+
+      if (scrollTop > 500) {
+        backTop.classList.add("show");
+      } else {
+        backTop.classList.remove("show");
+      }
+    });
+
+    backTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+    const cursorGlow = document.getElementById("cursorGlow");
+
+    window.addEventListener("mousemove", (event) => {
+      cursorGlow.style.left = event.clientX + "px";
+      cursorGlow.style.top = event.clientY + "px";
+    });
+
+    const revealItems = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    const typingText = document.getElementById("typingText");
+    const typingWords = [
+      "用 AI 提高学习效率。",
+      "把数据和表达结合起来。",
+      "做更清楚的项目展示。",
+      "用技术辅助创意输出。"
+    ];
+
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function typeLoop() {
+      const currentWord = typingWords[wordIndex];
+
+      if (!isDeleting) {
+        typingText.textContent = currentWord.slice(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentWord.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1300);
+          return;
+        }
+      } else {
+        typingText.textContent = currentWord.slice(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+          isDeleting = false;
+          wordIndex = (wordIndex + 1) % typingWords.length;
+        }
+      }
+
+      setTimeout(typeLoop, isDeleting ? 45 : 80);
+    }
+
+    typeLoop();
+  </script>
+
+</body>
+</html>
